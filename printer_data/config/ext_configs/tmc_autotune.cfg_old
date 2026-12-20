@@ -1,23 +1,23 @@
 [autotune_tmc stepper_x]
-motor: motech-mt-1704hsm168re
-voltage: 48
+motor: moons-ms17hd6p420i
 tuning_goal: performance
-extra_hysteresis: 3
+voltage: 24
+semin: 0
 
 [autotune_tmc stepper_x1]
-motor: motech-mt-1704hsm168re
-voltage: 48
+motor: moons-ms17hd6p420i
 tuning_goal: performance
-extra_hysteresis: 3
+voltage: 24
+semin: 0
 
 [autotune_tmc stepper_y]
-motor: motech-mt-1704hsm168re
-voltage: 48
+motor: moons-ms17hd6p420i
 tuning_goal: performance
-extra_hysteresis: 3
+voltage: 24
+semin: 0
 
 [autotune_tmc stepper_y1]
-motor: motech-mt-1704hsm168re
-voltage: 48
+motor: moons-ms17hd6p420i
 tuning_goal: performance
-extra_hysteresis: 3
+voltage: 24
+semin: 0
