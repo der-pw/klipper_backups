@@ -1,0 +1,50 @@
+--- before/mmu/base/mmu_hardware_unit0.cfg
++++ after/mmu/base/mmu_hardware_unit0.cfg
+@@ -193,9 +193,9 @@
+ 
+ [mmu_stepper unit0_gear]
+ step_pin                 : unit0_gate0:PD0
+-dir_pin                  : unit0_gate0:PD1
++dir_pin                  : !unit0_gate0:PD1
+ enable_pin               : !unit0_gate0:PD2
+-rotation_distance        : 22.7316868	# Typically 22.73 for Bondtech. OVERRIDDEN by calibrated 'mmu_*_gear_rotation_distances' in mmu_vars.cfg
++rotation_distance        : 22.725	# Typically 22.73 for Bondtech. OVERRIDDEN by calibrated 'mmu_*_gear_rotation_distances' in mmu_vars.cfg
+ gear_ratio               : 1:1		# E.g. ERCFv2 80:20, Tradrack 50:17
+ microsteps               : 4		# Recommend 16. Increase only if you "step compress" issues when syncing
+ full_steps_per_rotation  : 200		# 200 for 1.8 degree, 400 for 0.9 degree
+@@ -215,7 +215,7 @@
+ 
+ [mmu_stepper unit0_gear_1]
+ step_pin                 : unit0_gate1:PD0
+-dir_pin                  : unit0_gate1:PD1
++dir_pin                  : !unit0_gate1:PD1
+ enable_pin               : !unit0_gate1:PD2
+ 
+ # Filament Drive Gear_2 --------------------------
+@@ -225,7 +225,7 @@
+ 
+ [mmu_stepper unit0_gear_2]
+ step_pin                 : unit0_gate2:PD0
+-dir_pin                  : unit0_gate2:PD1
++dir_pin                  : !unit0_gate2:PD1
+ enable_pin               : !unit0_gate2:PD2
+ 
+ # Filament Drive Gear_3 --------------------------
+@@ -235,7 +235,7 @@
+ 
+ [mmu_stepper unit0_gear_3]
+ step_pin                 : unit0_gate3:PD0
+-dir_pin                  : unit0_gate3:PD1
++dir_pin                  : !unit0_gate3:PD1
+ enable_pin               : !unit0_gate3:PD2
+ 
+ 
+--- before/mmu/mmu_vars.cfg
++++ after/mmu/mmu_vars.cfg
+@@ -6,3 +6,6 @@
+ #
+ [Variables]
+ mmu__revision = 0
++mmu_unit0_gear_rotation_distances = [22.2482, 22.1228, 22.3387, 22.4729]
++mmu_unit0_bowden_lengths = [1132.5, 1035.8, 1058.3, 1134.4]
++mmu_unit0_bowden_home = 'mmu_exit'
