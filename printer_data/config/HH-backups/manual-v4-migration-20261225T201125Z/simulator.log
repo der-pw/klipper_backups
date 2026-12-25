@@ -1,0 +1,11 @@
+usage: make console [-h] [--profile PROFILE] [--temp TEMP] [--no-preload]
+                    [--no-calibrate] [--no-prime] [--seed SEED]
+                    [--no-moonraker] [--serve [PORT]] [--serve-host ADDRESS]
+                    [--no-serve] [--wall] [--no-wall] [--no-sim-time]
+                    [--realtime FACTOR] [--trace 0-3] [--virtual-nfc]
+                    [--no-virtual-nfc] [--plain]
+                    [--color {auto,truecolor,256,16}] [--header HEADER]
+                    [--scrollback N] [--inline-header] [--log-dir DIR]
+                    [--no-log] [--live] [--no-live] [--timestamp]
+                    [--no-timestamp] [--script FILE]
+make console: error: unrecognized arguments: --no-color
