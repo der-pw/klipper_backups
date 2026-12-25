@@ -1,0 +1,132 @@
+--- before/mmu/base/mmu.cfg
++++ after/mmu/base/mmu.cfg
+@@ -94,12 +94,12 @@
+ #
+ # Speeds of extruder movement. The 'sync' speeds will be used when gear and extruder steppers are moving in sync
+ #
+-extruder_load_speed        : 16		# mm/s speed of load move inside extruder from homing position to meltzone
+-extruder_unload_speed      : 16		# mm/s speed of unload moves inside of extruder (move from meltzone is 50% of this)
+-extruder_sync_load_speed   : 18		# mm/s speed of synchronized extruder load moves
+-extruder_sync_unload_speed : 18		# mm/s speed of synchronized extruder unload moves
++extruder_load_speed        : 10		# mm/s speed of load move inside extruder from homing position to meltzone
++extruder_unload_speed      : 50		# mm/s speed of unload moves inside of extruder (move from meltzone is 50% of this)
++extruder_sync_load_speed   : 10		# mm/s speed of synchronized extruder load moves
++extruder_sync_unload_speed : 30		# mm/s speed of synchronized extruder unload moves
+ extruder_sync_accel        : 400		# Acceleration of synchronized gear-led moves (limited to extruder_accel)
+-extruder_homing_speed      : 16		# mm/s speed of extruder only homing moves (e.g. to toolhead sensor)
++extruder_homing_speed      : 10		# mm/s speed of extruder only homing moves (e.g. to toolhead sensor)
+ extruder_accel             : 1500	# Extruder stepper acceleration
+ 
+ # When Happy Hare calls out to a macro for user customization and for parking moves these settings are applied and the previous
+@@ -331,7 +331,7 @@
+ # commands which usually is all that is necessary to recover. Note that enabling this can mask problems with your MMU
+ retry_tool_change_on_error : 1
+ 
+-bypass_autoload            : 0		# If extruder sensor fitted this controls the automatic loading of extruder for bypass operation
++bypass_autoload            : 1		# If extruder sensor fitted this controls the automatic loading of extruder for bypass operation
+ 
+ #
+ # ADVANCED OPTIONS. Don't mess unless you fully understand. Read documentation.
+@@ -475,8 +475,8 @@
+ #
+ # Pin configuration is flexible: no need to comment out, empty pins are ignored
+ #
+-extruder_switch_pin         :
+-toolhead_switch_pin         : 
++extruder_switch_pin         : ^EBBCan:PB6
++toolhead_switch_pin         : ^EBBCan:PB5
+ 
+ # To support hall-effect filament width sensor fitted on Qidi printers, this configuration allows it to
+ # emulate a extruder/toolhead sensor! (note slight homing inaccuracy). If configured it will override
+@@ -502,15 +502,15 @@
+ # NOTE: If you have a toolhead sensor you can automate the calculation of these parameters! Read about the
+ # `MMU_CALIBRATE_TOOLHEAD` command (https://moggieuk.github.io/Happy-Hare-Doc/Blobbing-and-Stringing/#calibrating-the-toolhead)
+ #
+-toolhead_extruder_to_nozzle : 72	# Distance from extruder gears (entrance) to nozzle
+-toolhead_sensor_to_nozzle   : 62	# Distance from toolhead sensor to nozzle (ignored if not fitted)
+-toolhead_entry_to_extruder  : 8	# Distance from extruder "entry" sensor to extruder gears (ignored if not fitted)
++toolhead_extruder_to_nozzle : 79	# Distance from extruder gears (entrance) to nozzle
++toolhead_sensor_to_nozzle   : 68	# Distance from toolhead sensor to nozzle (ignored if not fitted)
++toolhead_entry_to_extruder  : 9	# Distance from extruder "entry" sensor to extruder gears (ignored if not fitted)
+ 
+ # This setting represents how much residual filament is left behind in the nozzle when filament is removed, it is thus
+ # used to reduce the extruder loading length and prevent excessive blobbing but also in the calculation of purge volume.
+ # Note that this value can also be measured with the `MMU_CALIBRATE_TOOLHEAD` procedure
+ #
+-toolhead_residual_filament  : 2		# Reduction in extruder loading length because of residual filament left behind
++toolhead_residual_filament  : 13		# Reduction in extruder loading length because of residual filament left behind
+ 
+ # TUNING: Finally, this is the last resort tuning value to fix blobbing. It is expected that this value is NEAR ZERO as
+ # it represents a further reduction in extruder load length to fix blobbing. If using a wipetower and you experience blobs
+--- before/mmu/base/mmu_parameters_unit0.cfg
++++ after/mmu/base/mmu_parameters_unit0.cfg
+@@ -83,11 +83,11 @@
+ #
+ gate_homing_endstop           : mmu_exit	# Name of gate endstop used for filament parking
+ gate_homing_max               : 600		# Maximum extra move distance to home (or actual move distance if encoder endstop)
+-gate_parking_distance         : -1		# ⚠️  Parking position relative to homing endstop. -ve=retraction, +ve=forward. Must be a retraction (<=0) unless endstop is mmu_exit
++gate_parking_distance         : -2		# ⚠️  Parking position relative to homing endstop. -ve=retraction, +ve=forward. Must be a retraction (<=0) unless endstop is mmu_exit
+ 
+ gate_preload_endstop          : mmu_exit		# Name of endstop used when preloading; blank inherits gate_homing_endstop, none uses a fixed move
+ gate_preload_homing_max       : 600		# Maximum homing distance, or exact fixed move distance when preload endstop is none
+-gate_preload_parking_distance : -1		# Parking position relative to preload endstop. Ignored with none; otherwise -ve=retraction, +ve=forward, and must be <=0 unless using mmu_exit
++gate_preload_parking_distance : -2		# Parking position relative to preload endstop. Ignored with none; otherwise -ve=retraction, +ve=forward, and must be <=0 unless using mmu_exit
+ gate_preload_attempts         : 5		# How many attempts are made to pick up filament; ignored when preload endstop is none
+ 
+ gate_autoload                 : 1		# If mmu entry sensor fitted this controls the automatic loading of the gate
+@@ -149,11 +149,12 @@
+ #                          Fast bowden load will move to the extruder gears. Option is fine if using toolhead sensor
+ # Note: The homing_endstop will be ignored ("none") if a toolhead sensor is available unless "extruder_force_homing: 1"
+ #
+-extruder_homing_endstop           : filament_compression	# Method used to establish the extruder gear reference (fallback if toolhead sensor not available)
+-extruder_homing_max               : 300		# Maximum distance to advance in order to attempt to home to the extruder
++extruder_homing_endstop           : extruder	# Method used to establish the extruder gear reference (fallback if toolhead sensor not available)
++extruder_homing_max               : 400		# Maximum distance to advance in order to attempt to home to the extruder
+ 
+ # When using collision homing method (encoder or mmu_gear_touch) the current of the gear stepper can be reduced when homing
+-extruder_collision_homing_current : 30		# % gear stepper current (10%-100%)
++extruder_force_homing             : 0
++extruder_collision_homing_current : 100		# % gear stepper current (10%-100%)
+ 
+ 
+ # Toolhead loading and unloading -------------------------------------------------------------------------------------
+@@ -172,7 +173,8 @@
+ # Distance added to the extruder unload movement to ensure filament is free of extruder. This adds some degree of tolerance
+ # to slightly incorrect configuration or extruder slippage. However don't use as an excuse for incorrect toolhead settings
+ #
+-toolhead_unload_safety_margin     : 40		# Extra movement safety margin (mm)
++toolhead_homing_max               : 250
++toolhead_unload_safety_margin     : 0		# Extra movement safety margin (mm)
+ 
+ # If synchronizing gear and extruder and you have a sync-feedback "buffer" (switch based or proportional) this setting
+ # determines whether to use it to create neutral tension after loading
+@@ -181,7 +183,7 @@
+ # If sync-feedback compression sensor is available this test will ensure the filament passes the extruder entry by checking
+ # for neutral tension when moving filament with just the extruder. Recommended with sprung loaded sync-feedback buffers.
+ # This is ignored if toolhead sensor is available.
+-toolhead_entry_tension_test       : 1		# 1 to enable (recommended), 0 to disable
++toolhead_entry_tension_test       : 0		# 1 to enable (recommended), 0 to disable
+ 
+ 
+ # Synchronized gear/extruder movement --------------------------------------------------------------------------------
+@@ -198,7 +200,7 @@
+ # This can be useful to control gear stepper temperature when printing with synchronized motor
+ #
+ sync_to_extruder                : 1	# Gear motor is synchronized to extruder during print
+-sync_gear_current               : 52	# % of gear_stepper current (10%-100%) to use when syncing with extruder during print
++sync_gear_current               : 50	# % of gear_stepper current (10%-100%) to use when syncing with extruder during print
+ sync_form_tip                   : 1	# Synchronize during standalone tip formation (initial part of unload)
+ sync_purge                      : 1	# Synchronize during standalone purging (last part of load)
+ 
+@@ -300,9 +302,9 @@
+ #                               "autotuner" (sync-feedback buffer) or encoder telemetry will be used to adjust the
+ #                               persisted gear rotation distance.
+ #
+-autocal_bowden_length      : 1		# Automated bowden length calibration. 1=automatic, 0=manual/off
++autocal_bowden_length      : 0		# Automated bowden length calibration. 1=automatic, 0=manual/off
+ autotune_bowden_length     : 0		# Automated bowden length tuning. 1=on, 0=off
+-skip_cal_rotation_distance : 1		# Skip rotation distance calibration (MMU_CALIBRATE_GEAR), 1=skip, 0=require
++skip_cal_rotation_distance : 0		# Skip rotation distance calibration (MMU_CALIBRATE_GEAR), 1=skip, 0=require
+ autotune_rotation_distance : 0		# Automated gate calibration/tuning. 1=automatic, 0=manual/off
+ 
+ 
