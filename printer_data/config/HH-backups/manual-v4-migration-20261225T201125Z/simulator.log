@@ -1,1 +1,46 @@
-Failed to boot the harness: error: Unknown pin chip name 'EBBCan' (pin '^EBBCan:PB6'). Known chips: THR, mcu, tmc2209_extruder, tmc2209_unit0_gear, tmc2209_unit0_gear_1, tmc2209_unit0_gear_2, tmc2209_unit0_gear_3, unit0_gate0, unit0_gate1, unit0_gate2, unit0_gate3
+(\_/)
+( *,*)
+(")_(") Happy Hare v4.3.0 Ready...
+Selecting last gate used (#0)...
+Gate : | 0 | 1 | 2 | 3 |Byp|
+Tools: |T0 |T1 |T2 |T3 | - |
+Avail: | - | - | - | - |   |
+Selct: |\ /|~~~~~~~~~~~~~~~~ T0
+[T0] ┈◯┈┈◯┈┈┈┈┈┈┈┈┈┈┈ [◁ ▷] ┈┈┈┈◯┈┈Ex┈┈┈◯┈┈┈┤Nz EMPTY
+
+# Happy Hare console  profile=/tmp/tmp.kRgJG7PsAI/mmu  gates=4
+# /help for meta-commands, MMU_HELP for Happy Hare commands, Ctrl-D to quit.
+> MMU_STATUS
+MMU: Happy Hare v4.3.0 controlling 1 units:
+● EMU-0, a EMU v1.0 (gates 0-3)
+└ Connected to extruder: extruder
+└ Selector Type: VirtualSelector.
+└ Buffer reads tension
+
+Print state is INITIALIZED. Tool T0 selected on gate #0
+MMU gear stepper at 100% current and is NOT SYNCED to extruder
+Sync feedback indicates filament in bowden is: TENSION (not currently active)
+Filament position believed to be: UNLOADED AND PARKED
+
+For details on TTG and EndlessSpool groups add 'DETAIL=1', for configuration summary add 'SHOWCONFIG=1'
+
+Gate : | 0 | 1 | 2 | 3 |Byp|
+Tools: |T0 |T1 |T2 |T3 | - |
+Avail: | - | - | - | - |   |
+Selct: |\ /|~~~~~~~~~~~~~~~~ T0
+[T0] ┈◯┈┈◯┈┈┈┈┈┈┈┈┈┈┈ [◁ ▷] ┈┈┈┈◯┈┈Ex┈┈┈◯┈┈┈┤Nz EMPTY
+────────────────────────────────────────────────────────────────────────────────────────────────────
+T0   gate 0    UNLOADED AND PARKED         0.0mm  Idle
+  print=initialized  t=+10.52s  nozzle=220/220C  gear=100% 0.90A  ext=100% 0.50A  realtime=x1
+  extruder=0  toolhead=0  mmu_entry_0=0  mmu_entry_1=0  mmu_entry_2=0  mmu_entry_3=0  mmu_exit_0=0
+  mmu_exit_1=0  mmu_exit_2=0  mmu_exit_3=0  filament_compression=0  filament_proportional=0
+  filament_tension=1
+            ent/pre nfc enc/exit/gate shex extruder extr nozl comp
+  *gate 0   (empty)
+   gate 1   (empty)
+   gate 2   (empty)
+   gate 3   (empty)
+  0:empty  1:empty  2:empty  3:empty
+  led exit           ██ ·· ·· ··  [gate_status]
+  led entry          ·· ·· ·· ··  [filament_color]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
