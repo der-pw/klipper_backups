@@ -1,0 +1,1 @@
+Failed to boot the harness: error: Unknown pin chip name 'EBBCan' (pin '^EBBCan:PB6'). Known chips: THR, mcu, tmc2209_extruder, tmc2209_unit0_gear, tmc2209_unit0_gear_1, tmc2209_unit0_gear_2, tmc2209_unit0_gear_3, unit0_gate0, unit0_gate1, unit0_gate2, unit0_gate3
