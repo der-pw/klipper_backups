@@ -502,8 +502,8 @@ CONFIG_PARAM_EFFECT_GATE_AVAILABLE_SEL="mmu_static_white_unit0,    (0.75, 0.75, 
 CONFIG_PARAM_EFFECT_GATE_EMPTY_SEL="mmu_static_red_unit0,      (0.2, 0, 0)" #~DEFAULT~#
 CONFIG_PARAM_MISC_LED_EFFECTS="[mmu_led_effect mmu_static_white_unit0]\\nunit      : unit0\\ndefine_on : gates, exit\\nlayers    : static 0 0 top (1.0,1.0,1.0, 1.0)\\n\\n[mmu_led_effect mmu_static_white_dim_unit0]\\nunit      : unit0\\ndefine_on : gates, exit\\nlayers    : static 0 0 top (0.1,0.1,0.1, 0.1)\\n\\n[mmu_led_effect mmu_static_red_unit0]\\nunit      : unit0\\ndefine_on : gates, exit\\nlayers    : static 0 0 top (0.5,0.0,0.0)\\n\\n" #~DEFAULT~#
 CONFIG_PARAM_CHAIN_COUNT=2
-CONFIG_PARAM_ENTRY_LEDS="neopixel:_unit0_gate0_leds (5); neopixel:_unit0_gate1_leds (5); neopixel:_unit0_gate2_leds (5); neopixel:_unit0_gate3_leds (5)" #~DEFAULT~#
-CONFIG_PARAM_EXIT_LEDS="neopixel:_unit0_gate0_leds (1,2,3,4); neopixel:_unit0_gate1_leds (1,2,3,4); neopixel:_unit0_gate2_leds (1,2,3,4); neopixel:_unit0_gate3_leds (1,2,3,4)" #~DEFAULT~#
+CONFIG_PARAM_ENTRY_LEDS="neopixel:_unit0_gate0_leds (2); neopixel:_unit0_gate1_leds (2); neopixel:_unit0_gate2_leds (2); neopixel:_unit0_gate3_leds (2)" #~DEFAULT~#
+CONFIG_PARAM_EXIT_LEDS="neopixel:_unit0_gate0_leds (1); neopixel:_unit0_gate1_leds (1); neopixel:_unit0_gate2_leds (1); neopixel:_unit0_gate3_leds (1)" #~DEFAULT~#
 #   _
 # CONFIG_MMU_FAMILY_ERCF is not set
 CONFIG_PARAM_SERVO_MIN_PULSE_WIDTH=0.001 #~DEFAULT~#
@@ -577,7 +577,7 @@ CONFIG_PIN_FAN_3="unit0_gate3:PA0" #~DEFAULT~#
 CONFIG_PIN_BUFFER_ANALOG="unit0_gate0:PA3" #~DEFAULT~#
 CONFIG_PIN_SELECTOR_UART="" #~DEFAULT~#
 CONFIG_BOARD_TYPE_EBB_GEN1=y
-CONFIG_BOOL_EMU_MULTI_LED_BUTTON_PCB=y #~DEFAULT~#
+# CONFIG_BOOL_EMU_MULTI_LED_BUTTON_PCB is not set
 # CONFIG_BOOL_EXTERNAL_PER_GATE_ENVIRONMENT_SENSORS is not set #~DEFAULT~#
 CONFIG_PARAM_GEAR_UART_ADDRESS_4=0 #~DEFAULT~#
 CONFIG_PIN_NEOPIXEL_0="unit0_gate0:PD3"
