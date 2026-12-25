@@ -1,0 +1,118 @@
+--- before/mmu/base/mmu.cfg
++++ after/mmu/base/mmu.cfg
+@@ -171,7 +171,7 @@
+ # Often it is useful to increase the extruder current for the often rapid purging movement to ensure high torque and no skipped steps
+ #
+ force_purge_standalone       : 1
+-purge_macro                  : _MMU_PURGE	# Macro to call to perform the standalone purging operation
++purge_macro                  : BLOBIFIER	# Macro to call to perform the standalone purging operation
+ extruder_purge_current       : 100		# % of extruder current (100%-150%) to use when purging (100 to disable)
+ purge_volume_multiplier      : 1.0		# Scales the purge volume matrix value for each toolchange (1.0 to disable)
+ purge_material_change_volume : 0.0	# Extra purge volume (mm^3) when the material family changes (0 to disable)
+@@ -663,4 +663,39 @@
+ # Any additional hardware fitted to printer related to MMU that is not covered by Happy Hare
+ # installer can be defined here. If will be retained across upgrades.
+ #
+-# EXCLUDE FROM CONFIG BUILDER -- IMPORTANT do not alter or remove this line. Config below is never upgraded+# EXCLUDE FROM CONFIG BUILDER -- IMPORTANT do not alter or remove this line. Config below is never upgraded
++
++# Blobifier stepper and bucket switch, migrated from the Voron24 v3 reference.
++[manual_stepper stepper_blobifier]
++step_pin: PE2
++dir_pin: !PE3
++enable_pin: !PD4
++endstop_pin: ^!PG14
++microsteps: 4
++gear_ratio: 1:1
++rotation_distance: 62.83
++homing_speed: 20
++velocity: 150
++accel: 1000
++
++[tmc2209 manual_stepper stepper_blobifier]
++uart_pin: PE1
++run_current: 0.6
++hold_current: 0.1
++interpolate: true
++stealthchop_threshold: 99999999
++sense_resistor: 0.110
++
++[gcode_macro _BLOBIFIER_BUCKET_SWITCH]
++variable_armed: 0
++gcode:
++
++[gcode_button bucket]
++pin: ^PG15
++press_gcode:
++  M117 bucket installed
++release_gcode:
++  M117 bucket removed
++  {% if printer["gcode_macro _BLOBIFIER_BUCKET_SWITCH"].armed|int %}
++    _BLOBIFIER_COUNT_RESET
++  {% endif %}
+--- before/mmu/base/mmu_macro_vars.cfg
++++ after/mmu/base/mmu_macro_vars.cfg
+@@ -439,6 +439,64 @@
+ # used as a basis for custom purge
+ #   (macros/mmu_purge.cfg)
+ #
++[gcode_macro _BLOBIFIER_VARS]
++variable_purge_spd: 400
++variable_purge_temp_min: 200
++variable_toolhead_x: 39
++variable_toolhead_y: 36
++variable_blobifier_type: "stepper"
++variable_force_safe_descend_height_until: 1.0
++variable_brush_top: 1
++variable_clearance_z: 2
++variable_wipe_qty: 2
++variable_travel_spd_xy: 10000
++variable_travel_spd_z: 1000
++variable_wipe_spd_xy: 10000
++variable_brush_accel: 0
++variable_y_offset: 8.1
++variable_brush_start: 88
++variable_brush_width: 34
++variable_brush_y_offset: 12.1
++variable_purge_x: 8
++variable_tray_top: 4.8
++variable_tray_angle_out: 0
++variable_tray_angle_in: 180
++variable_dwell_time: 200
++variable_tray_pos_out: 20
++variable_tray_pos_in: 0
++variable_tray_stepper_speed: 110
++variable_purge_start: 0.2
++variable_z_raise: 12
++variable_z_raise_exp: 0.85
++variable_eject_hop: 1.0
++variable_pressure_release_time: 1000
++variable_retract_between_blobs: 2
++variable_part_cooling_fan: 0.3
++variable_part_cooling_fan_blob_deposit: 1
++variable_purge_length_minimum: 80
++variable_purge_length_maximum: 150
++variable_purge_length_addition: 0
++variable_max_blobs: 400
++variable_enable_shaker: 1
++variable_shaker_pos_x: 1.1
++variable_bucket_shakes: 10
++variable_shake_accel: 10000
++variable_bucket_shake_frequency: 0.95
++variable_shaker_arm_z: 5
++variable_user_pre_blobifier_extension: ""
++variable_clean_macro: "BLOBIFIER_CLEAN"
++variable_user_post_purge_extension: ""
++variable_user_post_blobifier_extension: ""
++variable_brush_clearance_x: 20
++variable_purge_pulse_size: 10
++variable_retract_step: 2
++variable_pulse_retract_length: 4
++variable_pulse_retract_speed: 2400
++variable_pulse_deretract_speed: 800
++variable_purge_retract_interval: 20
++variable_fan_name: ""
++gcode:
++
+ [gcode_macro _MMU_PURGE_VARS]
+ description: Happy Hare reference purging macro configuration variables
+ gcode: # Leave empty
